@@ -1,10 +1,13 @@
 # LungOrganoid_AT1_scRNAseq
+
 Single-cell RNA-seq analysis of alveolar type 1 maturation arrest and mechanotransduction in human lung organoids (GSE280502)
 
 ## Human Lung Organoid Mechanotransduction & GRN Analysis Pipeline
+
 Code repository accompanying our manuscript on microenvironment- and mechanotransduction-driven lineage states and gene regulatory networks (GRNs) in human lung organoids (**GEO: GSE280502**).
 
 ### Data Availability
+
 - **Raw Sequencing Data:** NCBI Gene Expression Omnibus under accession **GSE280502** (donors: `N2 (R1)`, `N3 (R2)`; conditions: `O1`, `O2`, `EX`, `ALIEX`).
 - **External References & Databases:**
   - Human Lung Organoid Cell Atlas (HLOCA) and Human Lung Cell Atlas (HLCA) reference datasets.
@@ -16,7 +19,9 @@ Code repository accompanying our manuscript on microenvironment- and mechanotran
   - `regulons.csv` (`cisTarget`-pruned regulon table)
 
 ### Pipeline Overview (`01` – `09c`)
+
 Run scripts sequentially from the repository root directory:
+
 | Order | Script | Language | Purpose | Key Output |
 | :--- | :--- | :--- | :--- | :--- |
 | `01` | `01_qc_and_preprocessing.R` | R | Ambient RNA correction, doublet removal, and QC filtering | QC-filtered objects |
@@ -33,12 +38,15 @@ Run scripts sequentially from the repository root directory:
 | `09c` | `09c_regulon_activity_and_network_analysis.R` | R | Regulon & target gene `log2FC` vs. HLCA AT1 and network state/edge classification | `GRN_Regulon_Log2FC.csv`, `GRN_Target_Genes_Log2FC.csv`, `GRN_Network_Nodes.csv`, `GRN_Network_Edges.csv` |
 
 ### Metadata Dictionary (`Human_Lung_Mechanotransduction_Atlas.rds`)
+
 - **Sample & QC:** `orig.ident` (sample replicate ID, e.g., `O1_R1`), `donor` (`N2`, `N3`), `condition` (`O1`, `O2`, `EX`, `ALIEX`), `nCount_RNA`, `nFeature_RNA`, `percent.mt`, `novelty_score`, `nCount_SCT`, `nFeature_SCT`.
 - **Clustering & Cell Cycle:** `seurat_clusters`, `RNA_snn_res.0.5`, `integrated_snn_res.0.5`, `S.Score`, `G2M.Score`, `Phase` (`G1`, `S`, `G2M`).
 - **Dual-Reference & Final Lineage:** `pred_hloca`, `score_hloca`, `margin_hloca`, `pred_hlca`, `score_hlca`, `margin_hlca`, `concordance_group` (`O`, `△`, `X`), `pred_final`, `rescue_flag`.
 - **AT1 Subgroups, CytoTRACE & Module Scores:** `at1_4groups` (`Group 1`–`4`, `Other`), `CytoTRACE`, `Score_Mechanotransduction`, `Score_Adhesion`, `Score_Junction`.
 
 ### Environment & Dependencies
+
 Because analyses were run across Google Colab sessions, package versions may vary slightly over time depending on upstream releases; compatibility patches for NumPy 2.x were applied where required for `pySCENIC` / `ctxcore` workflows.
+
 - **R:** `Seurat`, `Matrix`, `dplyr`, `tibble`, `readr`, `msigdbr`, `CytoTRACE` (plus `SoupX`, `scDblFinder` for upstream QC in `01`).
 - **Python:** `numpy`, `pandas`, `scipy`, `loompy`, `lightgbm`, `arboreto`, `ctxcore`, `pyscenic` (plus `rpy2` for `.rds` serialization in `04a`).
