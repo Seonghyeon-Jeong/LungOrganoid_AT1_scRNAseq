@@ -78,6 +78,9 @@ if (!all(req_score_cols %in% colnames(query_atlas@meta.data))) {
   query_atlas$Score_Mechanotransduction <- query_atlas$Microenv_Score_1
   query_atlas$Score_Adhesion          <- query_atlas$Microenv_Score_2
   query_atlas$Score_Junction          <- query_atlas$Microenv_Score_3
+  query_atlas$Microenv_Score_1 <- NULL
+  query_atlas$Microenv_Score_2 <- NULL
+  query_atlas$Microenv_Score_3 <- NULL
 }
 
 # ------------------------------------------------------------------------------
