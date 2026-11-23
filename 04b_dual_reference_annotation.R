@@ -131,4 +131,4 @@ required_cols <- c("pred_hloca", "score_hloca", "margin_hloca", "pred_hlca", "sc
 stopifnot(all(required_cols %in% colnames(query_atlas@meta.data)))
 
 DefaultAssay(query_atlas) <- "integrated"
-saveRDS(query_atlas, file = file.path(data_dir, "Lung_integrated_atlas.rds"), compress = "gzip")
+saveRDS(query_atlas, file = file.path(data_dir, "Human_Lung_Annotated_Atlas.rds"), compress = "gzip")
