@@ -48,7 +48,6 @@ for (i in seq_along(processed_files)) {
 
   obj <- readRDS(full_path)
   obj$orig.ident <- sample_label
-  obj$Sample_ID  <- sample_label
   Idents(obj)    <- "orig.ident"
 
   # Score cell-cycle phases while preserving proliferative biological signals
