@@ -10,7 +10,7 @@ Code repository accompanying our manuscript on microenvironment- and mechanotran
 
 - **Raw Sequencing Data:** NCBI Gene Expression Omnibus under accession **GSE280502** (donors: `N2 (R1)`, `N3 (R2)`; conditions: `O1`, `O2`, `EX`, `ALIEX`).
 - **External References & Databases:**
-  - Human Lung Organoid Cell Atlas (HLOCA) and Human Lung Cell Atlas (HLCA) reference datasets.
+  - Human Lung Organoid Cell Atlas (HLOCA) and Human Lung Cell Atlas (HLCA) reference datasets retrieved from CELLxGENE Census (`.h5ad`).
   - Human (`hg38`) `cisTarget` motif rankings (`.feather`), motif annotation table (`.tbl`), and TF list (`allTFs_hg38.txt`).
 - **Processed Atlas & pySCENIC Outputs (Zenodo):**
   - DOI: `[INSERT_ZENODO_DOI_HERE]`
