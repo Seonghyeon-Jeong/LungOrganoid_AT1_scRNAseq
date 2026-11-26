@@ -48,5 +48,5 @@ Run scripts sequentially from the repository root directory:
 
 Analyses were executed in Google Colab (R and Python runtimes). While minor dependency versions may vary with upstream Colab updates, compatibility patches for NumPy 2.x were applied where required for `pySCENIC` / `ctxcore` workflows. Key tested versions are noted below:
 
-- **R:** `Seurat` (v5.5.1), `Matrix`, `dplyr`, `tibble`, `readr`, `msigdbr` (v26.1.1), `CytoTRACE` (plus `SoupX`, `scDblFinder`, and `SingleCellExperiment` for upstream QC in `01`).
+- **R:** `Seurat` (v5.5.1), `Matrix`, `dplyr`, `tibble`, `readr`, `CytoTRACE`, `msigdbr` (v26.1.1) (plus `SoupX`, `scDblFinder`, and `SingleCellExperiment` for upstream QC in `01`).
 - **Python:** `pyscenic` (v0.12.1), `numpy` (v2.4.6), `pandas`, `scipy`, `loompy`, `lightgbm`, `arboreto`, `ctxcore`, (plus `rpy2` for `.rds` serialization in `04a`).
