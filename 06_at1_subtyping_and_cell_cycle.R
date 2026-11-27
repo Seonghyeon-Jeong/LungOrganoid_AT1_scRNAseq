@@ -102,6 +102,7 @@ query_atlas$at1_4groups[is.na(query_atlas$at1_4groups)] <- "Other"
 # ------------------------------------------------------------------------------
 # Step 2: Cell Cycle Scoring and Phase Assignment
 # ------------------------------------------------------------------------------
+set.seed(42)
 data("cc.genes.updated.2019")
 s_genes   <- intersect(cc.genes.updated.2019$s.genes, rownames(query_atlas))
 g2m_genes <- intersect(cc.genes.updated.2019$g2m.genes, rownames(query_atlas))
