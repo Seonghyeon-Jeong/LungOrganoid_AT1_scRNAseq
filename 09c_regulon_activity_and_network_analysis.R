@@ -145,8 +145,8 @@ node_df <- tibble(
   role    = ifelse(name %in% hub_tfs, "Regulator (TF)", "Target Gene"),
   mean_fc = node_vals[name],
   state   = case_when(
-    mean_fc >= 0.25  ~ "Up-regulated",
-    mean_fc <= -0.25 ~ "Down-regulated",
+    mean_fc >= 0.25  ~ "Upregulated",
+    mean_fc <= -0.25 ~ "Downregulated",
     TRUE             ~ "Baseline / Unchanged"
   )
 )
@@ -169,11 +169,11 @@ verified_edges <- edges_raw %>%
   left_join(node_df %>% select(name, from_state = state), by = c("from" = "name")) %>%
   left_join(node_df %>% select(name, to_state = state), by = c("to" = "name")) %>%
   mutate(
-    coherent = (from_state == "Up-regulated" & to_state == "Up-regulated") |
-               (from_state == "Down-regulated" & to_state == "Down-regulated"),
+    coherent = (from_state == "Upregulated" & to_state == "Upregulated") |
+               (from_state == "Downregulated" & to_state == "Downregulated"),
     edge_cat = case_when(
-      from_state == "Up-regulated" & to_state == "Up-regulated"     ~ "Coherent Activation",
-      from_state == "Down-regulated" & to_state == "Down-regulated" ~ "Coherent Loss / Silencing",
+      from_state == "Upregulated" & to_state == "Upregulated"     ~ "Coherent Activation",
+      from_state == "Downregulated" & to_state == "Downregulated" ~ "Coherent Loss / Repression",
       TRUE                                                          ~ "Uncoupled / Compensated"
     )
   )
