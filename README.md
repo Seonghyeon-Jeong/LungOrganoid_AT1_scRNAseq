@@ -13,7 +13,7 @@ Code repository accompanying our manuscript on microenvironment- and mechanotran
   - Human Lung Organoid Cell Atlas (HLOCA) and Human Lung Cell Atlas (HLCA) reference datasets retrieved from CELLxGENE Census (`.h5ad`).
   - Human (`hg38`) `cisTarget` motif rankings (`.feather`), motif annotation table (`.tbl`), and TF list (`allTFs_hg38.txt`).
 - **Processed Atlas & pySCENIC Outputs (Zenodo):**
-  - DOI: `[INSERT_ZENODO_DOI_HERE]`
+  - DOI: `10.5281/zenodo.24767189`
   - `Human_Lung_Mechanotransduction_Atlas.rds` (final annotated Seurat object with AT1 subgroups, cell cycle phases, CytoTRACE scores, and module scores)
   - `auc_mtx.csv` (single-cell AUCell regulon activity matrix)
   - `regulons.csv` (`cisTarget`-pruned regulon table)
