@@ -1,10 +1,11 @@
 # LungOrganoid_AT1_scRNAseq
 
-Single-cell RNA-seq analysis of alveolar type 1 maturation arrest and mechanotransduction in human lung organoids (GSE280502)
+**Code repository accompanying the manuscript:**  
+> *"TEAD1/3–NKX2-1 Uncoupling Underlies Alveolar Type 1 Maturation Arrest in Static Lung Organoids"*
 
-## Human Lung Organoid Mechanotransduction & GRN Analysis Pipeline
+## Overview
 
-Code repository accompanying our manuscript on microenvironment- and mechanotransduction-driven lineage states and gene regulatory networks (GRNs) in human lung organoids (**GEO: GSE280502**).
+This repository provides the reproducible R and Python pipelines used to investigate microenvironment- and mechanotransduction-driven lineage states, dual-atlas label harmonization (HLOCA–HLCA), and single-cell gene regulatory networks (GRNs) in adult stem cell-derived human lung organoids (GEO: `GSE280502`).
 
 ### Data Availability
 
@@ -13,7 +14,7 @@ Code repository accompanying our manuscript on microenvironment- and mechanotran
   - Human Lung Organoid Cell Atlas (HLOCA) and Human Lung Cell Atlas (HLCA) reference datasets retrieved from CELLxGENE Census (`.h5ad`).
   - Human (`hg38`) `cisTarget` motif rankings (`.feather`), motif annotation table (`.tbl`), and TF list (`allTFs_hg38.txt`).
 - **Processed Atlas & pySCENIC Outputs (Zenodo):**
-  - LINK: [10.5281/zenodo.24767189](https://doi.org/10.5281/zenodo.24767189)
+  - Link: [10.5281/zenodo.24767189](https://doi.org/10.5281/zenodo.24767189)
   - `Human_Lung_Mechanotransduction_Atlas.rds` (final annotated Seurat object with AT1 subgroups, cell cycle phases, CytoTRACE scores, and module scores)
   - `auc_mtx.csv` (single-cell AUCell regulon activity matrix)
   - `regulons.csv` (`cisTarget`-pruned regulon table)
