@@ -19,6 +19,9 @@ This repository provides the reproducible R and Python pipelines used to investi
   - `auc_mtx.csv` (single-cell AUCell regulon activity matrix)
   - `regulons.csv` (`cisTarget`-pruned regulon table)
 
+### Reproducibility Note
+Stochastic steps in upstream preprocessing (`01_qc_and_preprocessing.R`), CytoTRACE scoring (`07_cytotrace_scoring.R`), and module scoring (`08_mechanotransduction_scoring_and_log2fc.R`) were executed without fixed random seeds during the original analysis, and the scripts are preserved exactly as run. Minor run-to-run numerical variations may therefore occur upon re-execution, though all downstream biological conclusions remain invariant. To ensure exact numerical reproducibility of every figure and table in the manuscript, the finalized Seurat object (`Human_Lung_Mechanotransduction_Atlas.rds`) and pySCENIC outputs (`auc_mtx.csv`, `regulons.csv`) are permanently archived on Zenodo (link above).
+
 ### Pipeline Overview (`01` – `09c`)
 
 Run scripts sequentially from the repository root directory:
@@ -49,5 +52,7 @@ Run scripts sequentially from the repository root directory:
 
 Analyses were executed in Google Colab (R `v4.6` and Python `v3.13` runtimes). While minor dependency versions may vary with upstream Colab updates, compatibility patches for NumPy 2.x were applied where required for `pyscenic` / `ctxcore` workflows. Key tested versions are noted below:
 
-- **R (`v4.6`):** `Seurat` (v5.5.1), `Matrix`, `dplyr`, `tibble`, `readr`, `CytoTRACE`, `msigdbr` (v26.1.1) (plus `SoupX`, `scDblFinder`, and `SingleCellExperiment` for upstream QC in `01`).
-- **Python (`v3.13`):** `pyscenic` (v0.12.1), `numpy` (v2.4.6), `pandas`, `scipy`, `loompy`, `lightgbm`, `arboreto`, `ctxcore` (plus `rpy2` for `.rds` serialization in `04a`).
+- **R (`v4.6`):** `Seurat` (v5.5.1), `glmGamPoi`, `Matrix`, `dplyr`, `tibble`, `readr`, `CytoTRACE`, `msigdbr` (v26.1.1) (plus `SoupX`, `scDblFinder`, and `SingleCellExperiment` for upstream QC in `01`).
+- **Python (`v3.13`):** `pyscenic` (v0.12.1), `numpy` (v2.4.6), `pandas`, `scipy`, `anndata`, `loompy`, `lightgbm`, `arboreto`, `ctxcore`, `umap-learn` (plus `rpy2` for `.rds` serialization in `04a`).
+
+- **Expected Input Paths (when running from raw files):** Place extracted GEO `GSE280502` matrices (`*_barcodes.tsv`, `*_features.tsv`, `*_matrix.mtx`) in `./data/GSE280502_RAW/` and downloaded CELLxGENE reference files (`HLOCA_reference.h5ad`, `HLCA_reference.h5ad`) in `./data/reference/`. Human `cisTarget` databases are automatically downloaded to `./data/cistarget_db/` in `09b`.
