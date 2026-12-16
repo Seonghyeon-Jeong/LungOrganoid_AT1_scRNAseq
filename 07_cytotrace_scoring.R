@@ -54,6 +54,8 @@ at1_sub_labels <- as.character(query_atlas$at1_4groups)
 valid_at1_sub <- is_at1 & !is.na(at1_sub_labels) & at1_sub_labels != ""
 cell_labels[valid_at1_sub] <- paste0("AT1 (", at1_sub_labels[valid_at1_sub], ")")
 
+query_atlas$cell_type_cyto <- cell_labels
+
 # ------------------------------------------------------------------------------
 # Step 3: Verify Metadata Integrity and Save CytoTRACE-Annotated Atlas
 # ------------------------------------------------------------------------------
