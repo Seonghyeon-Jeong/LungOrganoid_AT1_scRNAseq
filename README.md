@@ -35,7 +35,7 @@ Run scripts sequentially from the repository root directory:
 | `04b` | `04b_dual_reference_annotation.R` | R | Dual-reference anchor transfer (`pred_hloca`, `pred_hlca`, scores, margins) | `Human_Lung_Annotated_Atlas.rds` |
 | `05` | `05_consensus_lineage_annotation.R` | R | `12 x 6` lineage concordance matrix and hierarchical confidence/margin gating | `Human_Lung_Final_Annotated_Atlas.rds` |
 | `06` | `06_at1_subtyping_and_cell_cycle.R` | R | Hierarchical axis-projection subtyping of AT1 (`Group 1`–`4`) & cell cycle scoring | `Human_Lung_AT1_Subgroups_Atlas.rds` |
-| `07` | `07_cytotrace_scoring.R` | R | Differentiation potential (`CytoTRACE`) calculation & 14-lineage mapping | `Human_Lung_CytoTRACE_Atlas.rds` |
+| `07` | `07_cytotrace_scoring.R` | R | Differentiation potential (`CytoTRACE`) score inference | `Human_Lung_CytoTRACE_Atlas.rds` |
 | `08` | `08_mechanotransduction_scoring_and_log2fc.R` | R | MSigDB signature module scoring & `log2FC` vs. HLCA in vivo AT1 baseline | `Human_Lung_Mechanotransduction_Atlas.rds`, `AT1_Subgroups_vs_HLCA_Log2FC.csv` |
 | `09a` | `09a_scenic_stratified.R` | R | Cap-1,000 stratified sampling of alveolar lineages (HLCA + Query) | `merged_counts.mtx`, `genes.txt`, `barcodes.txt`, `cell_metadata.csv` |
 | `09b` | `09b_pyscenic_grn_inference.py` | Python | Co-expression inference, `cisTarget` pruning, AUCell scoring, and 7-TF edge export | `adjacencies.tsv`, `regulons.csv`, `auc_mtx.csv`, `fig4b_7TF_all_verified_edges.csv` |
