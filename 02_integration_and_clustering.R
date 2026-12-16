@@ -8,8 +8,6 @@ set.seed(42)
 
 library(Seurat)
 library(glmGamPoi)
-library(ggplot2)
-library(cowplot)
 library(dplyr)
 library(Matrix)
 
