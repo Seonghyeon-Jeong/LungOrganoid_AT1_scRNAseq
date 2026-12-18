@@ -4,7 +4,6 @@
 > *"TEAD1/3–NKX2-1 Uncoupling Underlies Alveolar Type 1 Maturation Arrest in Static Lung Organoids"*
 
 ## Overview
-
 This repository provides the reproducible R and Python pipelines used to investigate microenvironment- and mechanotransduction-driven lineage states, dual-atlas label harmonization (HLOCA–HLCA), and single-cell gene regulatory networks (GRNs) in adult stem cell-derived human lung organoids (GEO: `GSE280502`).
 
 ### Data Availability
@@ -56,5 +55,4 @@ Analyses were executed in Google Colab (R `v4.6` and Python `v3.13` runtimes). W
 - **Python (`v3.13`):** `pyscenic` (v0.12.1), `numpy` (v2.4.6), `pandas`, `scipy`, `anndata`, `loompy`, `lightgbm`, `arboreto`, `ctxcore`, `umap-learn` (plus `rpy2` for `.rds` serialization in `04a`).
 
 ### Expected Input Paths (when running from raw files)
-
-- Place extracted GEO `GSE280502` matrices (`*_barcodes.tsv`, `*_features.tsv`, `*_matrix.mtx`) in `./data/GSE280502_RAW/` and downloaded CELLxGENE reference files (`HLOCA_reference.h5ad`, `HLCA_reference.h5ad`) in `./data/reference/`. Human `cisTarget` databases are automatically downloaded to `./data/cistarget_db/` in `09b`.
+Place extracted GEO `GSE280502` matrices (`*_barcodes.tsv`, `*_features.tsv`, `*_matrix.mtx`) in `./data/GSE280502_RAW/` and downloaded CELLxGENE reference files (`HLOCA_reference.h5ad`, `HLCA_reference.h5ad`) in `./data/reference/`. Human `cisTarget` databases are automatically downloaded to `./data/cistarget_db/` in `09b`.
