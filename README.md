@@ -55,4 +55,6 @@ Analyses were executed in Google Colab (R `v4.6` and Python `v3.13` runtimes). W
 - **R (`v4.6`):** `Seurat` (v5.5.1), `glmGamPoi` (v1.24.0), `Matrix`, `dplyr`, `tibble`, `readr`, `CytoTRACE` (v0.3.3), `msigdbr` (v26.1.1) (plus `SoupX` (v1.6.2), `scDblFinder` (v1.27.6), and `SingleCellExperiment` (v1.34.0) for upstream QC in `01`).
 - **Python (`v3.13`):** `pyscenic` (v0.12.1), `numpy` (v2.4.6), `pandas`, `scipy`, `anndata`, `loompy`, `lightgbm`, `arboreto`, `ctxcore`, `umap-learn` (plus `rpy2` for `.rds` serialization in `04a`).
 
-- **Expected Input Paths (when running from raw files):** Place extracted GEO `GSE280502` matrices (`*_barcodes.tsv`, `*_features.tsv`, `*_matrix.mtx`) in `./data/GSE280502_RAW/` and downloaded CELLxGENE reference files (`HLOCA_reference.h5ad`, `HLCA_reference.h5ad`) in `./data/reference/`. Human `cisTarget` databases are automatically downloaded to `./data/cistarget_db/` in `09b`.
+### Expected Input Paths (when running from raw files)
+
+- Place extracted GEO `GSE280502` matrices (`*_barcodes.tsv`, `*_features.tsv`, `*_matrix.mtx`) in `./data/GSE280502_RAW/` and downloaded CELLxGENE reference files (`HLOCA_reference.h5ad`, `HLCA_reference.h5ad`) in `./data/reference/`. Human `cisTarget` databases are automatically downloaded to `./data/cistarget_db/` in `09b`.
